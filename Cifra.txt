@@ -1,0 +1,47 @@
+import re
+
+def cifra_cesar(texto, chave):
+    resultado = ""
+
+    START_CHAR_CODE = ord(' ')
+    END_CHAR_CODE = ord('~')
+    RANGE_SIZE = END_CHAR_CODE - START_CHAR_CODE + 1
+
+    for c in texto:
+        char_code = ord(c)
+
+        if START_CHAR_CODE <= char_code <= END_CHAR_CODE:
+
+            shifted_code = (char_code - START_CHAR_CODE + chave) % RANGE_SIZE
+            resultado += chr(shifted_code + START_CHAR_CODE)
+        else:
+
+            resultado += c
+    return resultado
+
+
+def decifra_cesar(texto, chave):
+
+    return cifra_cesar(texto, -chave)
+
+
+
+email_regex = r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+
+Email = ""
+while not re.match(email_regex, Email):
+    Email = input("Digite seu email:")
+    if not re.match(email_regex, Email):
+        print("Formato de email inválido. Por favor, tente novamente.")
+
+Senha = input("Digite sua senha: ")
+chave = 3
+
+
+email_criptografado = cifra_cesar(Email, chave)
+print("Email Criptografado:", email_criptografado)
+print("Email Descriptografado:", decifra_cesar(email_criptografado, chave))
+
+senha_criptografada = cifra_cesar(Senha, chave)
+print("Senha Criptografada:", senha_criptografada)
+print("Senha Descriptografada:", decifra_cesar(senha_criptografada, chave))
